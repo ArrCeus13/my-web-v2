@@ -1,0 +1,1 @@
+import type {MetadataRoute} from 'next';export default function sitemap():MetadataRoute.Sitemap{return [{url:'https://arrizafajar.vercel.app',priority:1},{url:'https://arrizafajar.vercel.app/resume',priority:.8}]}

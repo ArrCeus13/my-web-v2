@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {inventory} from '../src/lib/inventory.ts';import {validateContact} from '../src/lib/contact.ts';
+test('inventory safe, zero and shortage cases',()=>{assert.equal(inventory(600,80,6).remaining,120);assert.equal(inventory(600,100,6).status,'bufferless');assert.equal(inventory(100,50,3).shortage,50);assert.throws(()=>inventory(100,0,3));});
+test('contact validation',()=>{assert.ok(validateContact({name:'John',email:'john@example.com',message:'Hello from a visitor'}));assert.equal(validateContact({name:'x',email:'bad',message:'short'}),null);assert.equal(validateContact({name:'John',email:'john@example.com',message:'Hello from a visitor',website:'spam'}),null);});
